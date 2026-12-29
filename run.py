@@ -66,6 +66,9 @@ if __name__ == '__main__':
    mask_array = np.where(mask_array == 255, 1, mask_array)
    mask_array = mask_array.astype(int)
 
+   # Calculate the percentage of annotated anomalous pixels
+   print(f'Anomalous Pixel Percentage: {np.round(np.mean(mask_array)*100, 2)}')
+
    np.save(output_mask_npy_path, mask_array)
    plt.imsave(output_mask_png_path, mask_array, cmap='viridis')
 
